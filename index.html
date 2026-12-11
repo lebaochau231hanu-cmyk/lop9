@@ -224,6 +224,12 @@
             </div>
         </div>
 
+        <!-- Nút toàn màn hình -->
+        <button type="button" class="fullscreen-btn btn-comic bg-pastel-sky comic-border-thin rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 shadow-comic-sm flex items-center gap-1.5 font-extrabold text-xs sm:text-sm shrink-0">
+            <span class="text-base">⛶</span>
+            <span class="fs-label hidden md:inline">Toàn màn hình</span>
+        </button>
+
         <!-- Nút bật/tắt âm thanh -->
         <button id="sound-toggle-btn" type="button" class="btn-comic bg-pastel-yellow comic-border-thin rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 shadow-comic-sm flex items-center gap-1.5 font-extrabold text-xs sm:text-sm shrink-0">
             <span id="sound-icon" class="text-base">🔊</span>
@@ -237,10 +243,6 @@
 
             <!-- ==================== SLIDE 1: TRANG BÌA TRUYỆN TRANH ==================== -->
             <section id="slide-1" class="slide-panel active flex-col items-center justify-center text-center my-auto gap-3 sm:gap-4">
-                <div class="inline-block bg-pastel-pink comic-border-thin rounded-full px-4 py-1 font-extrabold text-xs sm:text-sm shadow-comic-sm -rotate-1">
-                    🍿 TRUYỆN TRANH NGỮ PHÁP LỚP HỌC SIÊU LẦY LỘI 🍿
-                </div>
-
                 <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-ink leading-tight">
                     VỤ ÁN TÚI BIM BIM MẤT TÍCH &amp; <br>
                     <span class="bg-pastel-yellow px-4 py-0.5 rounded-2xl comic-border-thin inline-block mt-1.5 rotate-1 text-rose-600">
@@ -358,15 +360,20 @@
                     </div>
                 </div>
 
-                <button type="button" id="start-story-btn" class="btn-comic bg-emerald-400 hover:bg-emerald-300 text-ink font-extrabold text-base sm:text-xl px-7 py-3 rounded-2xl comic-border shadow-comic flex items-center gap-2">
-                    <span>🔍 Bắt đầu phá án!</span>
-                </button>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" id="start-story-btn" class="btn-comic bg-emerald-400 hover:bg-emerald-300 text-ink font-extrabold text-base sm:text-xl px-7 py-3 rounded-2xl comic-border shadow-comic flex items-center gap-2">
+                        <span>🔍 Bắt đầu phá án!</span>
+                    </button>
+                    <button type="button" class="fullscreen-btn btn-comic bg-pastel-sky text-ink font-extrabold text-base sm:text-xl px-6 py-3 rounded-2xl comic-border shadow-comic flex items-center gap-2">
+                        <span>⛶</span><span class="fs-label">Toàn màn hình</span>
+                    </button>
+                </div>
             </section>
 
             <!-- ==================== SLIDE 2: GÓC NHÌN CHỦ ĐỘNG VS BỊ ĐỘNG ==================== -->
             <section id="slide-2" class="slide-panel flex-col justify-between my-auto gap-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="bg-pastel-sky comic-border-thin px-3.5 py-1 rounded-xl font-extrabold text-sm sm:text-base shadow-comic-sm">
+                <div class="flex flex-col items-center justify-center text-center gap-1">
+                    <span class="bg-pastel-sky comic-border-thin px-4 py-1.5 rounded-xl font-extrabold text-base sm:text-xl shadow-comic-sm">
                         SLIDE 2: GÓC NHÌN CHỦ ĐỘNG VS BỊ ĐỘNG
                     </span>
                     <span class="font-hand text-base sm:text-lg font-bold text-sky-800">Đổi nhân vật chính là đổi loại câu ngay!</span>
@@ -441,9 +448,6 @@
                     <span class="bg-pastel-lavender comic-border-thin px-3.5 py-1 rounded-xl font-extrabold text-sm sm:text-base shadow-comic-sm">
                         SLIDE 3: PHÉP BIẾN HÌNH HOÁN ĐỔI &amp; CÔNG THỨC
                     </span>
-                    <button type="button" id="run-arrows-btn" class="btn-comic bg-indigo-600 hover:bg-indigo-500 text-white comic-border-thin px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-comic-sm flex items-center gap-1.5">
-                        <span>Chạy mũi tên biến hình từng bước ✨</span>
-                    </button>
                 </div>
 
                 <!-- Bố cục 2 cột: Trái (Sơ đồ mũi tên) - Phải (Thanh công thức bằng chữ) -->
@@ -497,9 +501,7 @@
                             </svg>
 
                             <!-- Nhãn giải thích 3 bước -->
-                            <div id="arrow-status-banner" class="text-center text-xs sm:text-sm font-extrabold bg-indigo-50 text-indigo-900 border border-indigo-200 rounded-lg py-1 px-2">
-                                👆 Bấm nút "Chạy mũi tên biến hình từng bước" để xem đường đi!
-                            </div>
+                            <div id="arrow-status-banner" class="hidden text-center text-xs sm:text-sm font-extrabold bg-indigo-50 text-indigo-900 border border-indigo-200 rounded-lg py-1 px-2"></div>
                         </div>
 
                         <!-- Hàng dưới: Câu Bị động -->
@@ -563,7 +565,22 @@
                     <span class="bg-pastel-yellow comic-border-thin px-3.5 py-1 rounded-xl font-extrabold text-sm sm:text-base shadow-comic-sm">
                         SLIDE 4: BẢNG CHIA "TO BE" THEO CÁC THÌ TRỌNG TÂM
                     </span>
-                    <span class="font-hand text-base sm:text-lg font-bold text-amber-800">Công thức: S + be + V3/ed + (by O)</span>
+                </div>
+
+                <!-- Công thức chung -->
+                <div class="flex justify-center">
+                    <div class="bg-white comic-border rounded-2xl px-4 py-3 sm:px-6 sm:py-4 shadow-comic-sm text-center">
+                        <div class="text-xs sm:text-sm font-extrabold text-gray-600 mb-2">📌 CÔNG THỨC CHUNG</div>
+                        <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 text-xl sm:text-3xl md:text-4xl font-extrabold">
+                            <span class="bg-emerald-200 text-emerald-900 comic-border-thin rounded-xl px-3 py-1">S</span>
+                            <span>+</span>
+                            <span class="bg-yellow-200 text-rose-600 comic-border-thin rounded-xl px-3 py-1">be</span>
+                            <span>+</span>
+                            <span class="bg-pink-200 text-rose-600 comic-border-thin rounded-xl px-3 py-1">V3/ed</span>
+                            <span>+</span>
+                            <span class="bg-amber-200 text-amber-900 comic-border-thin rounded-xl px-3 py-1">(by O)</span>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Bảng 5 thì trọng tâm gắn với túi bim bim / lớp học -->
@@ -581,27 +598,27 @@
                                 <tr class="hover:bg-pastel-mint/30">
                                     <td class="p-2.5 font-extrabold text-emerald-700">1. Hiện tại đơn</td>
                                     <td class="p-2.5"><span class="bg-pastel-mint px-2.5 py-0.5 rounded-lg comic-border-thin font-extrabold whitespace-nowrap">am / is / are + V3/ed</span></td>
-                                    <td class="p-2.5 font-hand text-base hidden sm:table-cell">Snacks <b>are sold</b> at the school canteen.</td>
+                                    <td class="p-2.5 font-hand text-base hidden sm:table-cell">Snacks <b class="text-rose-600 font-extrabold">are sold</b> at the school canteen.</td>
                                 </tr>
                                 <tr class="hover:bg-pastel-pink/30">
                                     <td class="p-2.5 font-extrabold text-rose-600">2. Quá khứ đơn</td>
                                     <td class="p-2.5"><span class="bg-pastel-pink px-2.5 py-0.5 rounded-lg comic-border-thin font-extrabold whitespace-nowrap">was / were + V3/ed</span></td>
-                                    <td class="p-2.5 font-hand text-base hidden sm:table-cell">Kiet's snack <b>was stolen</b> by Khanh.</td>
+                                    <td class="p-2.5 font-hand text-base hidden sm:table-cell">Kiet's snack <b class="text-rose-600 font-extrabold">was stolen</b> by Khanh.</td>
                                 </tr>
                                 <tr class="hover:bg-pastel-sky/30">
                                     <td class="p-2.5 font-extrabold text-sky-700">3. Hiện tại tiếp diễn</td>
                                     <td class="p-2.5"><span class="bg-pastel-sky px-2.5 py-0.5 rounded-lg comic-border-thin font-extrabold whitespace-nowrap">am / is / are + being + V3/ed</span></td>
-                                    <td class="p-2.5 font-hand text-base hidden sm:table-cell">The case <b>is being investigated</b> by Dung.</td>
+                                    <td class="p-2.5 font-hand text-base hidden sm:table-cell">The case <b class="text-rose-600 font-extrabold">is being investigated</b> by Dung.</td>
                                 </tr>
                                 <tr class="hover:bg-pastel-lavender/30">
                                     <td class="p-2.5 font-extrabold text-purple-700">4. Hiện tại hoàn thành</td>
                                     <td class="p-2.5"><span class="bg-pastel-lavender px-2.5 py-0.5 rounded-lg comic-border-thin font-extrabold whitespace-nowrap">have / has + been + V3/ed</span></td>
-                                    <td class="p-2.5 font-hand text-base hidden sm:table-cell">The mystery <b>has been solved</b>!</td>
+                                    <td class="p-2.5 font-hand text-base hidden sm:table-cell">The mystery has <b class="text-rose-600 font-extrabold">been solved</b>!</td>
                                 </tr>
                                 <tr class="hover:bg-pastel-yellow/40">
                                     <td class="p-2.5 font-extrabold text-amber-700">5. Động từ khuyết thiếu<br><span class="text-xs text-gray-500">(can/will/must/should)</span></td>
                                     <td class="p-2.5"><span class="bg-pastel-yellow px-2.5 py-0.5 rounded-lg comic-border-thin font-extrabold whitespace-nowrap">modal + be + V3/ed</span></td>
-                                    <td class="p-2.5 font-hand text-base hidden sm:table-cell">A new snack <b>will be bought</b> for Kiet.</td>
+                                    <td class="p-2.5 font-hand text-base hidden sm:table-cell">A new snack will <b class="text-rose-600 font-extrabold">be bought</b> for Kiet.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -609,11 +626,11 @@
                 </div>
             </section>
 
-            <!-- ==================== SLIDE 5: BÍ KÍP TÀNG HÌNH "BY O" (LINH, CHIẾN, LONG) ==================== -->
+            <!-- ==================== SLIDE 5: KHI NÀO THÌ BỎ "BY O" (LINH, CHIẾN, LONG) ==================== -->
             <section id="slide-5" class="slide-panel flex-col justify-between my-auto gap-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="bg-pastel-mint comic-border-thin px-3.5 py-1 rounded-xl font-extrabold text-sm sm:text-base shadow-comic-sm">
-                        SLIDE 5: BÍ KÍP TÀNG HÌNH "BY O" 👻
+                        SLIDE 5: KHI NÀO THÌ BỎ TÂN NGỮ (BY O) ĐI THẾ? 🤔
                     </span>
                     <span class="font-hand text-base sm:text-lg font-bold text-emerald-800">Khi hội hóng biến Linh, Chiến, Long chưa biết ai lấy!</span>
                 </div>
@@ -662,9 +679,12 @@
 
                     <!-- 3 trường hợp lược bỏ "by O" -->
                     <div class="flex flex-col gap-3">
+                        <div class="self-start bg-pastel-yellow comic-border-thin rounded-xl px-4 py-1.5 font-extrabold text-base sm:text-lg shadow-comic-sm">
+                            O: tân ngữ
+                        </div>
                         <div class="bg-white comic-border rounded-2xl p-4 shadow-comic-sm">
                             <h3 class="font-extrabold text-base sm:text-lg text-rose-600 mb-2">
-                                👻 3 Trường hợp cho "by O" mặc áo tàng hình:
+                                ✂️ 3 trường hợp được bỏ "by O":
                             </h3>
                             <ul class="text-xs sm:text-sm space-y-2 font-semibold text-gray-800">
                                 <li class="bg-pastel-pink/45 p-2 rounded-xl border border-pink-300">
@@ -960,6 +980,9 @@
 
                 prevSlideBtn.disabled = currentSlide === 1;
                 nextSlideBtn.disabled = currentSlide === totalSlides;
+                prevSlideBtn.style.visibility = currentSlide === totalSlides ? "hidden" : "visible";
+                nextSlideBtn.style.visibility = currentSlide === totalSlides ? "hidden" : "visible";
+                if (currentSlide === 3 && window.runSlide3Arrows) window.runSlide3Arrows();
 
                 const dots = dotsContainer.children;
                 for (let i = 0; i < dots.length; i++) {
@@ -1020,10 +1043,32 @@
                 }
             }, { passive: true });
 
+            // Nút toàn màn hình
+            const fsButtons = document.querySelectorAll(".fullscreen-btn");
+            function isFs() { return document.fullscreenElement || document.webkitFullscreenElement; }
+            function updateFsLabels() {
+                document.querySelectorAll(".fs-label").forEach(function (el) {
+                    el.textContent = isFs() ? "Thoát toàn màn hình" : "Toàn màn hình";
+                });
+            }
+            fsButtons.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const root = document.documentElement;
+                    if (isFs()) {
+                        (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                    } else if (root.requestFullscreen) {
+                        root.requestFullscreen();
+                    } else if (root.webkitRequestFullscreen) {
+                        root.webkitRequestFullscreen();
+                    }
+                });
+            });
+            document.addEventListener("fullscreenchange", updateFsLabels);
+            document.addEventListener("webkitfullscreenchange", updateFsLabels);
+
             // ==========================================
             // 3. CHẠY MŨI TÊN BIẾN HÌNH TỪNG BƯỚC (SLIDE 3)
             // ==========================================
-            const runArrowsBtn = document.getElementById("run-arrows-btn");
             const arrowBanner = document.getElementById("arrow-status-banner");
             let arrowTimers = [];
 
@@ -1041,7 +1086,8 @@
                 });
             }
 
-            runArrowsBtn.addEventListener("click", function () {
+            function runArrows() {
+                arrowBanner.classList.remove("hidden");
                 arrowTimers.forEach(function (t) { clearTimeout(t); });
                 arrowTimers = [];
                 resetArrowHighlights();
@@ -1091,7 +1137,8 @@
                     }, idx * 1000);
                     arrowTimers.push(timer);
                 });
-            });
+            }
+            window.runSlide3Arrows = runArrows;
 
             // ==========================================
             // 4. MINI-GAME THÁM TỬ DŨNG PHÁ ÁN (SLIDE 7)
@@ -1112,7 +1159,7 @@
                 },
                 {
                     emoji: "💬",
-                    tag: "Bí kíp tàng hình 'by O' (Linh, Chiến, Long bàn tán)",
+                    tag: "Khi nào bỏ 'by O' (Linh, Chiến, Long bàn tán)",
                     question: "Linh, Chiến, Long chưa biết ai lấy bim bim nên viết lại câu: \"Someone stole the snack.\"",
                     sub: "(Ai đó đã ăn trộm túi bim bim.)",
                     options: [
@@ -1121,7 +1168,7 @@
                         "The snack is stolen."
                     ],
                     answer: 1,
-                    explanation: "✅ Tuyệt vời! Vì 'someone' là đại từ bất định không biết rõ là ai nên ta cho mặc áo tàng hình và bỏ 'by someone'!"
+                    explanation: "✅ Tuyệt vời! Vì 'someone' là đại từ bất định không biết rõ là ai nên ta bỏ 'by someone' đi!"
                 },
                 {
                     emoji: "🍔",
